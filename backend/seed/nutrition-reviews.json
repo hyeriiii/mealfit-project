@@ -1,0 +1,627 @@
+{
+  "ramen-1": [
+    {
+      "foodCode": "D103-148000000-0001",
+      "foodName": "라면",
+      "exactMatch": true,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 82.0,
+      "proteinG": 1.72,
+      "fatG": 2.28,
+      "carbohydrateG": 13.65,
+      "sugarsG": 0.0,
+      "sodiumMg": 283.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-5": [
+    {
+      "foodCode": "P108-001000200-0330",
+      "foodName": "부드러운생쫄면(비빔면)",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 233.0,
+      "proteinG": 4.91,
+      "fatG": 1.21,
+      "carbohydrateG": 50.69,
+      "sugarsG": 7.2,
+      "sodiumMg": 266.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-6": [
+    {
+      "foodCode": "D103-144180000-0001",
+      "foodName": "냉면_물냉면",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 55.0,
+      "proteinG": 1.96,
+      "fatG": 0.64,
+      "carbohydrateG": 10.31,
+      "sugarsG": 4.52,
+      "sodiumMg": 161.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-9": [
+    {
+      "foodCode": "P108-002000200-0072",
+      "foodName": "사보텐 마제소바",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 178.0,
+      "proteinG": 5.26,
+      "fatG": 7.02,
+      "carbohydrateG": 23.39,
+      "sugarsG": 0.88,
+      "sodiumMg": 284.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-1": [
+    {
+      "foodCode": "D101-018130000-0001",
+      "foodName": "비빔밥_돌솥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 147.0,
+      "proteinG": 5.39,
+      "fatG": 2.95,
+      "carbohydrateG": 24.68,
+      "sugarsG": 1.24,
+      "sodiumMg": 337.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-2": [
+    {
+      "foodCode": "P123-208020300-1044",
+      "foodName": "묵은지김치찌개",
+      "exactMatch": true,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 132.0,
+      "proteinG": 5.26,
+      "fatG": 8.42,
+      "carbohydrateG": 8.42,
+      "sugarsG": 2.11,
+      "sodiumMg": null,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-4": [
+    {
+      "foodCode": "P123-208020300-0743",
+      "foodName": "우삼겹된장찌개",
+      "exactMatch": true,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 56.0,
+      "proteinG": 2.58,
+      "fatG": 2.04,
+      "carbohydrateG": 6.86,
+      "sugarsG": 2.68,
+      "sodiumMg": 694.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "ramen-3": [
+    {
+      "foodCode": "P108-003000400-0502",
+      "foodName": "중앙해장라면 용기",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 414.0,
+      "proteinG": 7.62,
+      "fatG": 17.14,
+      "carbohydrateG": 58.1,
+      "sugarsG": 6.67,
+      "sodiumMg": null,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "ramen-4": [
+    {
+      "foodCode": "P108-003000400-0165",
+      "foodName": "오뚜기리얼치즈라면",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 400.0,
+      "proteinG": 8.33,
+      "fatG": 14.17,
+      "carbohydrateG": 60.0,
+      "sugarsG": 5.83,
+      "sodiumMg": null,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "ramen-5": [
+    {
+      "foodCode": "P123-204020300-0928",
+      "foodName": "토핑라면정식(치즈부대라면&밥)",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 219.0,
+      "proteinG": 5.56,
+      "fatG": 6.28,
+      "carbohydrateG": 35.02,
+      "sugarsG": 1.93,
+      "sodiumMg": 824.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "ramen-6": [
+    {
+      "foodCode": "D101-007000000-0001",
+      "foodName": "김밥",
+      "exactMatch": true,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 140.0,
+      "proteinG": 4.84,
+      "fatG": 4.55,
+      "carbohydrateG": 19.98,
+      "sugarsG": 0.0,
+      "sodiumMg": 307.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "western-5": [
+    {
+      "foodCode": "P117-100010100-1282",
+      "foodName": "그릴 닭다리살스테이크",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 174.0,
+      "proteinG": 16.09,
+      "fatG": 11.14,
+      "carbohydrateG": 2.22,
+      "sugarsG": 1.13,
+      "sodiumMg": 529.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "western-7": [
+    {
+      "foodCode": "P123-204020300-0142",
+      "foodName": "베이컨로제파스타",
+      "exactMatch": true,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 130.0,
+      "proteinG": 3.75,
+      "fatG": 6.75,
+      "carbohydrateG": 13.5,
+      "sugarsG": 2.75,
+      "sodiumMg": 373.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-7": [
+    {
+      "foodCode": "P113-206020400-1112",
+      "foodName": "마라소스-C",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 127.0,
+      "proteinG": 4.0,
+      "fatG": 6.1,
+      "carbohydrateG": 13.9,
+      "sugarsG": 8.0,
+      "sodiumMg": 621.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-3": [
+    {
+      "foodCode": "P119-900090100-0190",
+      "foodName": "성이시돌목장  자연치즈 토핑용",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 315.0,
+      "proteinG": 20.0,
+      "fatG": 25.0,
+      "carbohydrateG": 3.0,
+      "sugarsG": 1.0,
+      "sodiumMg": 525.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-1": [
+    {
+      "foodCode": "P108-002000200-0053",
+      "foodName": "소고기국수전골 면사랑",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 118.0,
+      "proteinG": 4.23,
+      "fatG": 0.66,
+      "carbohydrateG": 23.54,
+      "sugarsG": 3.7,
+      "sodiumMg": 561.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-2": [
+    {
+      "foodCode": "P108-002000200-0053",
+      "foodName": "소고기국수전골 면사랑",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 118.0,
+      "proteinG": 4.23,
+      "fatG": 0.66,
+      "carbohydrateG": 23.54,
+      "sugarsG": 3.7,
+      "sodiumMg": 561.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-3": [
+    {
+      "foodCode": "D101-004160000-0001",
+      "foodName": "국밥_돼지머리",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 137.0,
+      "proteinG": 6.7,
+      "fatG": 5.16,
+      "carbohydrateG": 15.94,
+      "sugarsG": 0.16,
+      "sodiumMg": 181.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-2": [
+    {
+      "foodCode": "D601-012000000-0001",
+      "foodName": "돼지고기덮밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100mL",
+      "energyKcal": 165.0,
+      "proteinG": 7.92,
+      "fatG": 2.72,
+      "carbohydrateG": 26.17,
+      "sugarsG": 1.91,
+      "sodiumMg": 143.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-3": [
+    {
+      "foodCode": "P123-201020200-0500",
+      "foodName": "카레덮밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 123.0,
+      "proteinG": 3.7,
+      "fatG": 5.9,
+      "carbohydrateG": 14.0,
+      "sugarsG": 0.9,
+      "sodiumMg": 366.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-4": [
+    {
+      "foodCode": "P123-201020300-3443",
+      "foodName": "인생덮밥 부타동",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 172.0,
+      "proteinG": 5.3,
+      "fatG": 4.24,
+      "carbohydrateG": 27.92,
+      "sugarsG": 2.47,
+      "sodiumMg": 321.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-5": [
+    {
+      "foodCode": "P123-201020200-0163",
+      "foodName": "치킨마요덮밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 180.0,
+      "proteinG": 7.38,
+      "fatG": 4.33,
+      "carbohydrateG": 27.99,
+      "sugarsG": 3.56,
+      "sodiumMg": 355.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-6": [
+    {
+      "foodCode": "P108-011000200-0319",
+      "foodName": "카덴 들기름비빔우동",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 165.0,
+      "proteinG": 3.5,
+      "fatG": 1.85,
+      "carbohydrateG": 34.0,
+      "sugarsG": 1.5,
+      "sodiumMg": 555.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-6": [
+    {
+      "foodCode": "P113-206020400-1957",
+      "foodName": "춘천식유니닭갈비덮밥소스(매운맛)",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 183.0,
+      "proteinG": 8.0,
+      "fatG": 4.0,
+      "carbohydrateG": 28.67,
+      "sugarsG": 12.0,
+      "sodiumMg": null,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "western-6": [
+    {
+      "foodCode": "D208-365000000-0001",
+      "foodName": "닭구이_바베큐치킨스테이크",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 225.0,
+      "proteinG": 17.0,
+      "fatG": null,
+      "carbohydrateG": null,
+      "sugarsG": 0.0,
+      "sodiumMg": 580.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-13": [
+    {
+      "foodCode": "P117-100050200-F064-000",
+      "foodName": "치킨가라아게",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 289.0,
+      "proteinG": 22.54,
+      "fatG": 17.35,
+      "carbohydrateG": 9.42,
+      "sugarsG": 0.0,
+      "sodiumMg": 292.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-14": [
+    {
+      "foodCode": "D103-164400000-0001",
+      "foodName": "우동_일식",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 158.0,
+      "proteinG": 1.78,
+      "fatG": 3.22,
+      "carbohydrateG": 30.48,
+      "sugarsG": 0.02,
+      "sodiumMg": 157.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "japanese-15": [
+    {
+      "foodCode": "D101-035280000-0001",
+      "foodName": "주먹밥_소고기",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 178.0,
+      "proteinG": 4.76,
+      "fatG": 2.18,
+      "carbohydrateG": 34.73,
+      "sugarsG": 0.23,
+      "sodiumMg": 357.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-8": [
+    {
+      "foodCode": "P118-100010700-0107",
+      "foodName": "직화구운계란",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 142.0,
+      "proteinG": 14.2,
+      "fatG": 6.9,
+      "carbohydrateG": 5.7,
+      "sugarsG": 0.0,
+      "sodiumMg": 172.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-4": [
+    {
+      "foodCode": "D108-386000000-0001",
+      "foodName": "소불고기",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 170.0,
+      "proteinG": 16.41,
+      "fatG": 9.66,
+      "carbohydrateG": 4.26,
+      "sugarsG": 3.24,
+      "sodiumMg": 418.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-5": [
+    {
+      "foodCode": "D108-376000000-0001",
+      "foodName": "떡갈비",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 202.0,
+      "proteinG": 21.38,
+      "fatG": 11.82,
+      "carbohydrateG": 2.46,
+      "sugarsG": 0.4,
+      "sodiumMg": 404.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-6": [
+    {
+      "foodCode": "D202-112000000-0045",
+      "foodName": "크로켓(고로케)_감자고로케",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 245.0,
+      "proteinG": 4.36,
+      "fatG": null,
+      "carbohydrateG": null,
+      "sugarsG": 7.73,
+      "sodiumMg": 350.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-7": [
+    {
+      "foodCode": "D401-007090000-0001",
+      "foodName": "김밥_날치알",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100mL",
+      "energyKcal": 104.0,
+      "proteinG": 4.2,
+      "fatG": 1.9,
+      "carbohydrateG": 17.28,
+      "sugarsG": 0.51,
+      "sodiumMg": 253.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-8": [
+    {
+      "foodCode": "P118-100010700-0053",
+      "foodName": "미니언즈 구운계란",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 125.0,
+      "proteinG": 14.0,
+      "fatG": 7.0,
+      "carbohydrateG": 2.0,
+      "sugarsG": 0.0,
+      "sodiumMg": 150.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "snack-9": [
+    {
+      "foodCode": "P101-018000100-F002-000",
+      "foodName": "감자칩",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 536.0,
+      "proteinG": 4.95,
+      "fatG": 30.33,
+      "carbohydrateG": 60.92,
+      "sugarsG": 0.0,
+      "sodiumMg": 342.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "chinese-4": [
+    {
+      "foodCode": "P117-700060000-0770",
+      "foodName": "대건명가 얼큰국밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 210.0,
+      "proteinG": 16.57,
+      "fatG": 13.44,
+      "carbohydrateG": 5.65,
+      "sugarsG": 1.3,
+      "sodiumMg": 231.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API",
+      "referenceOnly": true
+    }
+  ],
+  "chinese-8": [
+    {
+      "foodCode": "D301-022000000-0001",
+      "foodName": "쌀밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 166.0,
+      "proteinG": 3.36,
+      "fatG": 0.32,
+      "carbohydrateG": 37.33,
+      "sugarsG": 0.02,
+      "sodiumMg": 0.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "korean-9": [
+    {
+      "foodCode": "D301-022000000-0001",
+      "foodName": "쌀밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 166.0,
+      "proteinG": 3.36,
+      "fatG": 0.32,
+      "carbohydrateG": 37.33,
+      "sugarsG": 0.02,
+      "sodiumMg": 0.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ],
+  "ramen-7": [
+    {
+      "foodCode": "D301-022000000-0001",
+      "foodName": "쌀밥",
+      "exactMatch": false,
+      "reviewStatus": "APPROVED",
+      "servingSize": "100g",
+      "energyKcal": 166.0,
+      "proteinG": 3.36,
+      "fatG": 0.32,
+      "carbohydrateG": 37.33,
+      "sugarsG": 0.02,
+      "sodiumMg": 0.0,
+      "source": "식품의약품안전처 식품영양성분DB정보 Open API"
+    }
+  ]
+}

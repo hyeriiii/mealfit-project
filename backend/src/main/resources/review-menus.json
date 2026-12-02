@@ -1,0 +1,213 @@
+{
+  "ramen-1": {
+    "name": "라면",
+    "price": 2500,
+    "extra": false
+  },
+  "ramen-2": {
+    "name": "떡만두라면",
+    "price": 3000,
+    "extra": false
+  },
+  "ramen-3": {
+    "name": "해장라면",
+    "price": 3000,
+    "extra": false
+  },
+  "ramen-4": {
+    "name": "치즈라면",
+    "price": 3000,
+    "extra": false
+  },
+  "ramen-5": {
+    "name": "부대라면",
+    "price": 4000,
+    "extra": false
+  },
+  "ramen-6": {
+    "name": "김밥",
+    "price": 3000,
+    "extra": false
+  },
+  "ramen-7": {
+    "name": "공기밥",
+    "price": 500,
+    "extra": true
+  },
+  "western-5": {
+    "name": "닭다리살스테이크",
+    "ingredients": ["닭다리살"],
+    "price": 6000,
+    "extra": false
+  },
+  "western-6": {
+    "name": "파닭스테이크",
+    "price": 6500,
+    "extra": false
+  },
+  "western-7": {
+    "name": "베이컨로제파스타",
+    "ingredients": ["베이컨"],
+    "price": 5800,
+    "extra": false
+  },
+  "snack-3": {
+    "name": "치즈 토핑",
+    "price": 1000,
+    "extra": true
+  },
+  "snack-4": {
+    "name": "소불고기 토핑",
+    "price": 2000,
+    "extra": true
+  },
+  "snack-5": {
+    "name": "떡갈비 토핑",
+    "price": 1000,
+    "extra": true
+  },
+  "snack-6": {
+    "name": "감자고로케 토핑",
+    "price": 1000,
+    "extra": true
+  },
+  "snack-7": {
+    "name": "날치알 토핑",
+    "price": 1000,
+    "extra": true
+  },
+  "snack-8": {
+    "name": "구운계란 토핑",
+    "price": 500,
+    "extra": true
+  },
+  "snack-9": {
+    "name": "컵버터감자칩",
+    "price": 2000,
+    "extra": true
+  },
+  "korean-1": {
+    "name": "비빔밥",
+    "price": 7000,
+    "extra": false
+  },
+  "korean-2": {
+    "name": "묵은지김치찌개",
+    "ingredients": ["김치"],
+    "price": 5800,
+    "extra": false
+  },
+  "korean-4": {
+    "name": "우삼겹된장찌개",
+    "ingredients": ["우삼겹"],
+    "price": 6600,
+    "extra": false
+  },
+  "korean-6": {
+    "name": "뚝배기닭갈비덮밥",
+    "price": 5800,
+    "extra": false
+  },
+  "korean-7": {
+    "name": "치즈 추가",
+    "price": 1500,
+    "extra": true
+  },
+  "korean-8": {
+    "name": "구운계란 2개",
+    "price": 1000,
+    "extra": true
+  },
+  "korean-9": {
+    "name": "공기밥",
+    "price": 500,
+    "extra": true
+  },
+  "japanese-2": {
+    "name": "매운부타동고기덮밥",
+    "price": 7500,
+    "extra": false
+  },
+  "japanese-3": {
+    "name": "고소한카레덮밥",
+    "price": 5800,
+    "extra": false
+  },
+  "japanese-4": {
+    "name": "부타동고기덮밥",
+    "price": 5800,
+    "extra": false
+  },
+  "japanese-5": {
+    "name": "치킨가라아게마요",
+    "price": 6500,
+    "extra": false
+  },
+  "japanese-6": {
+    "name": "새콤비빔생우동",
+    "price": 6500,
+    "extra": false
+  },
+  "japanese-9": {
+    "name": "마제소바",
+    "price": 6000,
+    "extra": false
+  },
+  "japanese-13": {
+    "name": "컵가라아게4p",
+    "price": 2000,
+    "extra": true
+  },
+  "japanese-14": {
+    "name": "1/2우동",
+    "price": 3500,
+    "extra": true
+  },
+  "japanese-15": {
+    "name": "주먹밥 2개",
+    "price": 1500,
+    "extra": true
+  },
+  "chinese-1": {
+    "name": "차돌온면",
+    "ingredients": ["차돌"],
+    "price": 6500,
+    "extra": false
+  },
+  "chinese-2": {
+    "name": "매운차돌온면",
+    "ingredients": ["차돌"],
+    "price": 6500,
+    "extra": false
+  },
+  "chinese-3": {
+    "name": "온국밥",
+    "price": 6500,
+    "extra": false
+  },
+  "chinese-4": {
+    "name": "매운온국밥",
+    "price": 6500,
+    "extra": false
+  },
+  "chinese-5": {
+    "name": "비빔면",
+    "price": 5800,
+    "extra": false
+  },
+  "chinese-6": {
+    "name": "냉면",
+    "price": 5800,
+    "extra": false
+  },
+  "chinese-7": {
+    "name": "마라맛",
+    "price": 500,
+    "extra": true
+  },
+  "chinese-8": {
+    "name": "공기밥",
+    "price": 500,
+    "extra": true
+  }
+}

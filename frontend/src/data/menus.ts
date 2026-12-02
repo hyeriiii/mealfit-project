@@ -1,0 +1,50 @@
+import type { Menu } from '../types/menu';
+
+// Keep the original records so hidden menus can be restored.
+const hiddenMenuIds = new Set(['ramen-2', 'korean-7']);
+
+export const allMenus: readonly Menu[] = [
+  {"id":"ramen-1","name":"라면","price":2500,"category":"라면&간식"},
+  {"id":"ramen-2","name":"떡만두라면","price":3000,"category":"라면&간식"},
+  {"id":"ramen-3","name":"해장라면","price":3000,"category":"라면&간식"},
+  {"id":"ramen-4","name":"치즈라면","price":3000,"category":"라면&간식"},
+  {"id":"ramen-5","name":"부대라면","price":4000,"category":"라면&간식"},
+  {"id":"ramen-6","name":"김밥","price":3000,"category":"라면&간식"},
+  {"id":"ramen-7","name":"공기밥","price":500,"category":"라면&간식","kind":"추가 메뉴"},
+  {"id":"western-5","name":"닭다리살스테이크","price":6000,"category":"양식"},
+  {"id":"western-6","name":"파닭스테이크","price":6500,"category":"양식"},
+  {"id":"western-7","name":"베이컨로제파스타","price":5800,"category":"양식"},
+  {"id":"snack-3","name":"치즈 토핑","price":1000,"category":"스낵","kind":"토핑"},
+  {"id":"snack-4","name":"소불고기 토핑","price":2000,"category":"스낵","kind":"토핑"},
+  {"id":"snack-5","name":"떡갈비 토핑","price":1000,"category":"스낵","kind":"토핑"},
+  {"id":"snack-6","name":"감자고로케 토핑","price":1000,"category":"스낵","kind":"토핑"},
+  {"id":"snack-7","name":"날치알 토핑","price":1000,"category":"스낵","kind":"토핑"},
+  {"id":"snack-8","name":"구운계란 토핑","price":500,"category":"스낵","kind":"토핑"},
+  {"id":"snack-9","name":"컵버터감자칩","price":2000,"category":"스낵","kind":"추가 메뉴"},
+  {"id":"korean-1","name":"비빔밥","price":7000,"category":"한식"},
+  {"id":"korean-2","name":"묵은지김치찌개","price":5800,"category":"한식"},
+  {"id":"korean-4","name":"우삼겹된장찌개","price":6600,"category":"한식"},
+  {"id":"korean-6","name":"뚝배기닭갈비덮밥","price":5800,"category":"한식"},
+  {"id":"korean-7","name":"치즈 추가","price":1500,"category":"한식","kind":"토핑"},
+  {"id":"korean-8","name":"구운계란 2개","price":1000,"category":"한식","kind":"추가 메뉴"},
+  {"id":"korean-9","name":"공기밥","price":500,"category":"한식","kind":"추가 메뉴"},
+  {"id":"japanese-2","name":"매운부타동고기덮밥","price":7500,"category":"일식"},
+  {"id":"japanese-3","name":"고소한카레덮밥","price":5800,"category":"일식"},
+  {"id":"japanese-4","name":"부타동고기덮밥","price":5800,"category":"일식"},
+  {"id":"japanese-5","name":"치킨가라아게마요","price":6500,"category":"일식"},
+  {"id":"japanese-6","name":"새콤비빔생우동","price":6500,"category":"일식"},
+  {"id":"japanese-9","name":"마제소바","price":6000,"category":"일식"},
+  {"id":"japanese-13","name":"컵가라아게4p","price":2000,"category":"일식","kind":"추가 메뉴"},
+  {"id":"japanese-14","name":"1/2우동","price":3500,"category":"일식","kind":"추가 메뉴"},
+  {"id":"japanese-15","name":"주먹밥 2개","price":1500,"category":"일식","kind":"추가 메뉴"},
+  {"id":"chinese-1","name":"차돌온면","price":6500,"category":"중식"},
+  {"id":"chinese-2","name":"매운차돌온면","price":6500,"category":"중식"},
+  {"id":"chinese-3","name":"온국밥","price":6500,"category":"중식"},
+  {"id":"chinese-4","name":"매운온국밥","price":6500,"category":"중식"},
+  {"id":"chinese-5","name":"비빔면","price":5800,"category":"중식"},
+  {"id":"chinese-6","name":"냉면","price":5800,"category":"중식"},
+  {"id":"chinese-7","name":"마라맛","price":500,"category":"중식","kind":"토핑"},
+  {"id":"chinese-8","name":"공기밥","price":500,"category":"중식","kind":"추가 메뉴"},
+];
+
+export const menus = allMenus.filter(menu => !hiddenMenuIds.has(menu.id));

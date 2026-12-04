@@ -3,9 +3,7 @@ package kr.ac.cnu.campusmeal.nutrition;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,26 +22,21 @@ class NutritionReviews {
                             Map<String, List<Replacement>> replacementHistory) {}
     static final class ApprovalConflict extends RuntimeException {}
 
-    private final ObjectMapper json;
-    private final Path file;
+    private final SqliteDocuments storage;
     private Map<String, List<NutritionCandidate>> records;
     private Map<String, List<Replacement>> replacementHistory = Map.of();
 
     NutritionReviews(ObjectMapper json, @Value("${campusmeal.review-file:.campusmeal/nutrition-reviews.json}") String file) throws IOException {
-        this.json = json;
-        this.file = Path.of(file).toAbsolutePath().normalize();
-        records = Map.of();
-        if (Files.exists(this.file)) {
-            byte[] raw = Files.readAllBytes(this.file);
+        storage = new SqliteDocuments(json, Path.of(file));
+        var snapshot = storage.load(raw -> {
             var stored = json.readTree(raw);
             if (stored.has("replacementHistory")) {
-                var snapshot = json.readValue(raw, Snapshot.class);
-                records = snapshot.records();
-                replacementHistory = snapshot.replacementHistory();
-            } else {
-                records = json.readValue(raw, new TypeReference<>() {});
+                return json.readValue(raw, Snapshot.class);
             }
-        }
+            return new Snapshot(json.readValue(raw, new TypeReference<>() {}), Map.of());
+        }).orElse(new Snapshot(Map.of(), Map.of()));
+        records = snapshot.records();
+        replacementHistory = snapshot.replacementHistory();
     }
 
     synchronized List<NutritionCandidate> candidates(String menuId) {
@@ -113,7 +106,7 @@ class NutritionReviews {
                 selected.get().withDecision(Status.APPROVED, referenceOnly, evidence)));
         var nextHistory = new LinkedHashMap<>(replacementHistory);
         nextHistory.put(menuId, List.copyOf(entries));
-        writeAtomically(json, file, new Snapshot(next, nextHistory));
+        storage.save(new Snapshot(next, nextHistory));
         records = next;
         replacementHistory = nextHistory;
         return Optional.of(updated);
@@ -158,18 +151,7 @@ class NutritionReviews {
     }
 
     private void saveRecords(Map<String, List<NutritionCandidate>> next) throws IOException {
-        writeAtomically(json, file, replacementHistory.isEmpty() ? next : new Snapshot(next, replacementHistory));
-    }
-
-    static void writeAtomically(ObjectMapper json, Path file, Object payload) throws IOException {
-        Files.createDirectories(file.getParent());
-        Path temporary = Files.createTempFile(file.getParent(), "nutrition-", ".tmp");
-        try {
-            json.writeValue(temporary.toFile(), payload);
-            Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
+        storage.save(new Snapshot(next, replacementHistory));
     }
 
     private static NutritionCandidate withStatus(NutritionCandidate c, Status status) {

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PreDestroy;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.text.Normalizer;
 import java.util.Comparator;
@@ -36,9 +35,8 @@ class NutritionBatchSearch {
     private final FoodNutritionClient client;
     private final CampusMealCatalog catalog;
     private final NutritionReviews reviews;
-    private final ObjectMapper json;
-    private final Path cacheFile;
-    private final Path historyFile;
+    private final SqliteDocuments cacheStorage;
+    private final SqliteDocuments historyStorage;
     private final long intervalMillis;
     private final Map<String, String> failures = new ConcurrentHashMap<>();
     private final java.util.concurrent.ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -54,17 +52,14 @@ class NutritionBatchSearch {
         this.client = client;
         this.catalog = catalog;
         this.reviews = reviews;
-        this.json = json;
         this.intervalMillis = Math.max(0, intervalMillis);
         Path file = Path.of(reviewFile).toAbsolutePath().normalize();
-        cacheFile = file.resolveSibling(file.getFileName() + ".search-cache.json");
-        historyFile = file.resolveSibling(file.getFileName() + ".search-terms.json");
-        cache = Files.exists(cacheFile)
-                ? Map.copyOf(json.readValue(cacheFile.toFile(), new TypeReference<Map<String, NutritionSearchResult>>() {}))
-                : Map.of();
-        history = Files.exists(historyFile)
-                ? Map.copyOf(json.readValue(historyFile.toFile(), new TypeReference<Map<String, List<String>>>() {}))
-                : Map.of();
+        cacheStorage = new SqliteDocuments(json, file.resolveSibling(file.getFileName() + ".search-cache.json"));
+        historyStorage = new SqliteDocuments(json, file.resolveSibling(file.getFileName() + ".search-terms.json"));
+        cache = cacheStorage.load(bytes -> json.readValue(bytes, new TypeReference<Map<String, NutritionSearchResult>>() {}))
+                .map(Map::copyOf).orElseGet(Map::of);
+        history = historyStorage.load(bytes -> json.readValue(bytes, new TypeReference<Map<String, List<String>>>() {}))
+                .map(Map::copyOf).orElseGet(Map::of);
     }
 
     boolean start() {
@@ -173,7 +168,7 @@ class NutritionBatchSearch {
         if (!terms.add(term)) return;
         var next = new LinkedHashMap<>(history);
         next.put(menuId, List.copyOf(terms));
-        NutritionReviews.writeAtomically(json, historyFile, next);
+        historyStorage.save(next);
         history = Map.copyOf(next);
     }
 
@@ -189,7 +184,7 @@ class NutritionBatchSearch {
                         found.candidates().stream().filter(candidate -> related(name, candidate)).toList());
                 var next = new LinkedHashMap<>(cache);
                 next.put(key, result);
-                NutritionReviews.writeAtomically(json, cacheFile, next);
+                cacheStorage.save(next);
                 cache = Map.copyOf(next);
                 return result;
             } catch (FoodApiException failure) {

@@ -40,6 +40,7 @@ class NutritionReviewTest {
     @DynamicPropertySource
     static void storage(DynamicPropertyRegistry properties) {
         properties.add("campusmeal.review-file", () -> directory.resolve("review.json").toString());
+        properties.add("campusmeal.community-file", () -> directory.resolve("community.json").toString());
     }
 
     @Autowired MockMvc mvc;

@@ -3,7 +3,7 @@ package kr.ac.cnu.campusmeal.nutrition;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Path;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -28,15 +28,14 @@ class MealCommunity {
     record Detail(Stats stats, List<PublicReview> reviews, Review mine) {}
     record Profile(Set<String> hearts, Set<String> earned, String badge, String nickname) {}
 
-    private final ObjectMapper json;
-    private final Path file;
+    private final SqliteDocuments storage;
     private Map<String, Member> members;
 
     MealCommunity(ObjectMapper json, @Value("${campusmeal.community-file:.campusmeal/community.json}") String file)
             throws IOException {
-        this.json = json;
-        this.file = Path.of(file).toAbsolutePath();
-        members = Files.exists(this.file) ? json.readValue(this.file.toFile(), new TypeReference<>() {}) : Map.of();
+        storage = new SqliteDocuments(json, Path.of(file));
+        members = storage.load(bytes -> json.readValue(bytes, new TypeReference<Map<String, Member>>() {}))
+                .orElseGet(Map::of);
     }
 
     static String identity(String secret) {
@@ -59,6 +58,10 @@ class MealCommunity {
     synchronized Profile profile(String id) {
         var user = member(id);
         return new Profile(user.hearts(), user.earned(), user.badge(), user.nickname());
+    }
+
+    synchronized Map<String, Review> reviews(String id) {
+        return member(id).reviews();
     }
 
     synchronized void hearts(String id, Set<String> hearts) throws IOException {
@@ -115,14 +118,7 @@ class MealCommunity {
         if (user.equals(members.get(id))) return;
         var next = new HashMap<>(members);
         next.put(id, user);
-        Files.createDirectories(file.getParent());
-        var temporary = Files.createTempFile(file.getParent(), "community-", ".tmp");
-        try {
-            json.writeValue(temporary.toFile(), next);
-            Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            members = next;
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
+        storage.save(next);
+        members = Map.copyOf(next);
     }
 }

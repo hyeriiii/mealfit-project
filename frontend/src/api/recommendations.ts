@@ -1,20 +1,31 @@
 import type { Taste } from '../pages/TasteReport';
-import type { NutritionCandidate } from './nutrition';
+import type { MealPortion, NutritionCandidate } from './nutrition';
 
 export const goals = [
   ['BALANCED', '균형 잡힌 식사'],
-  ['WEIGHT_MANAGEMENT', '체중 관리'],
   ['HIGH_PROTEIN', '고단백 식사'],
   ['LOW_SODIUM', '저나트륨 식사'],
+  ['WEIGHT_MANAGEMENT', '체중 관리'],
+  ['HEARTY', '든든한 한 끼'],
+  ['NONE', '목표 없음'],
 ] as const;
 
 export interface RecommendationCriteria {
   maxBudget: number | null;
+  minBudget?: number | null;
   goal: (typeof goals)[number][0];
   preferredMenuIds: string[];
   favoriteMenuIds: readonly string[];
   prioritizeFavorites: boolean;
-  taste?: Taste;
+  useCommunitySignals?: boolean;
+  eatenMenuIds?: string[];
+  prioritizeNew?: boolean;
+  personalRatings?: Record<string, number>;
+  excludeUnknownAllergens?: boolean;
+  resultLimit?: number;
+  portionRanking?: boolean;
+  useKnn?: boolean;
+  taste?: Omit<Taste, 'reflection'>;
 }
 
 export interface Recommendation {
@@ -22,6 +33,8 @@ export interface Recommendation {
   price: number;
   reasons: string[];
   nutrition: NutritionCandidate | null;
+  portion: MealPortion | null;
+  ai?: { model: string; neighbors: number; reason: string };
 }
 
 export interface RecommendationGroup {

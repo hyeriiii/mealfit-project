@@ -19,7 +19,7 @@ class CampusMealCatalog {
     record Meal(String name, int price, boolean extra, Set<String> ingredients, Set<String> allergens, Set<String> tastes) {
         Meal {
             ingredients = ingredients == null ? Set.of() : Set.copyOf(ingredients);
-            allergens = allergens == null ? Set.of() : Set.copyOf(allergens);
+            allergens = allergens == null ? null : Set.copyOf(allergens);
             tastes = tastes == null ? Set.of() : Set.copyOf(tastes);
         }
 

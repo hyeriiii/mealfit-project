@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -22,16 +21,15 @@ class NutritionEstimates {
                     BigDecimal carbohydrateG, BigDecimal proteinG, BigDecimal fatG, BigDecimal sodiumMg) {}
 
     private static final Pattern MASS_BASIS = Pattern.compile("(?i)^(\\d+(?:\\.\\d+)?)\\s*g$");
-    private final ObjectMapper json;
-    private final Path file;
+    private final SqliteDocuments storage;
     private Map<String, Estimate> records;
 
     NutritionEstimates(ObjectMapper json, @Value("${campusmeal.review-file:.campusmeal/nutrition-reviews.json}") String file)
             throws IOException {
-        this.json = json;
         Path reviewFile = Path.of(file).toAbsolutePath().normalize();
-        this.file = reviewFile.resolveSibling(reviewFile.getFileName() + ".estimates.json");
-        records = Files.exists(this.file) ? json.readValue(this.file.toFile(), new TypeReference<>() {}) : Map.of();
+        storage = new SqliteDocuments(json, reviewFile.resolveSibling(reviewFile.getFileName() + ".estimates.json"));
+        records = storage.load(bytes -> json.readValue(bytes, new TypeReference<Map<String, Estimate>>() {}))
+                .orElseGet(Map::of);
     }
 
     synchronized Estimate find(String id) {
@@ -42,7 +40,7 @@ class NutritionEstimates {
         Estimate estimate = calculate(ingredients);
         var next = new LinkedHashMap<>(records);
         next.put(id, estimate);
-        NutritionReviews.writeAtomically(json, file, next);
+        storage.save(next);
         records = Map.copyOf(next);
         return estimate;
     }

@@ -1,9 +1,10 @@
-import type { NutritionCandidate } from '../api/nutrition';
+import type { MealNutrition, MealPortion, NutritionCandidate, PortionValues } from '../api/nutrition';
 import type { Menu } from '../types/menu';
 
 export const diaryKey = 'campusmeal-diary-v1';
+export const customFoodId = 'custom-food';
 export const mealsOfDay = ['아침', '점심', '저녁'] as const;
-export const intakeUnits = ['g', 'mL', 'serving'] as const;
+export const intakeUnits = ['g', 'mL', 'serving', 'portion'] as const;
 export type IntakeUnit = typeof intakeUnits[number];
 export type MealOfDay = typeof mealsOfDay[number];
 
@@ -12,6 +13,7 @@ export interface DiaryEntry {
   date: string;
   meal: MealOfDay;
   menuId: string;
+  customName?: string;
   quantity: number;
   unitPrice: number;
   paidAmount?: number;
@@ -42,6 +44,9 @@ function validEntry(value: unknown): value is DiaryEntry {
   const item = value as DiaryEntry;
   return typeof item.id === 'string' && item.id.length > 0
     && typeof item.menuId === 'string' && item.menuId.length > 0
+    && (item.menuId === customFoodId
+      ? typeof item.customName === 'string' && item.customName.trim().length > 0 && item.customName.length <= 100
+      : item.customName === undefined)
     && typeof item.date === 'string' && isDiaryDate(item.date) && mealsOfDay.includes(item.meal)
     && Number.isSafeInteger(item.quantity) && item.quantity > 0 && item.quantity <= 999
     && Number.isSafeInteger(item.unitPrice) && item.unitPrice >= 0
@@ -56,6 +61,14 @@ export function readDiary(storage: DiaryStorage): DiaryEntry[] {
   const data: unknown = JSON.parse(storage.getItem(diaryKey) ?? '[]');
   if (!Array.isArray(data)) throw new Error('Invalid diary');
   return data.filter(validEntry);
+}
+
+export function recordedMeals(): DiaryEntry[] {
+  try {
+    return readDiary(localStorage);
+  } catch {
+    return [];
+  }
 }
 
 export function writeDiary(storage: DiaryStorage, entries: DiaryEntry[]) {
@@ -109,9 +122,29 @@ export function nutritionBasis(text: string | null): NutritionBasis | null {
   return null;
 }
 
-export function analyzeDiary(entries: DiaryEntry[], approved: ReadonlyMap<string, NutritionCandidate | null>) {
+export function portionAtIntake(portion: MealPortion | null, intake: DiaryEntry['intake'],
+  allowComponentGrams = false): PortionValues | null {
+  if (!portion?.values || !portion.grams || !intake || !Number.isFinite(intake.amount)
+    || intake.amount <= 0 || intake.amount > 100000) return null;
+  const factor = intake.unit === 'g' && (!portion.componentOnly || allowComponentGrams) ? intake.amount / portion.grams
+    : intake.unit === 'portion' ? intake.amount : null;
+  if (factor === null) return null;
+  const amount = (value: number | null) => value === null ? null : value * factor;
+  return {
+    energyKcal: amount(portion.values.energyKcal), carbohydrateG: amount(portion.values.carbohydrateG),
+    proteinG: amount(portion.values.proteinG), fatG: amount(portion.values.fatG), sodiumMg: amount(portion.values.sodiumMg),
+  };
+}
+
+export function analyzeDiary(entries: DiaryEntry[], approved: ReadonlyMap<string, NutritionCandidate | MealNutrition | null>) {
   const rows = entries.map(entry => {
-    const candidate = approved.get(entry.menuId);
+    const record = approved.get(entry.menuId);
+    if (record && 'portion' in record && entry.intake?.unit !== 'serving') {
+      const calculated = portionAtIntake(record.portion, entry.intake);
+      const values = nutrients.map(({ key }) => calculated?.[key] ?? null);
+      return { entry, values, counted: values.some(value => value !== null) };
+    }
+    const candidate = record && 'portion' in record ? record.original : record;
     const basis = candidate?.reviewStatus === 'APPROVED' && !candidate.referenceOnly ? nutritionBasis(candidate.servingSize) : null;
     const comparableBasis = basis?.unit === entry.intake?.unit ? basis
       : basis && 'equivalent' in basis && basis.equivalent?.unit === entry.intake?.unit ? basis.equivalent : null;

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { approvedNutrition, estimatedNutrition, type NutritionCandidate, type NutritionEstimate } from '../api/nutrition';
+import { mealNutrition, estimatedNutrition, type MealNutrition, type NutritionEstimate } from '../api/nutrition';
 import type { Menu } from '../types/menu';
 import { FavoriteButton, MenuArt, won } from './MenuCatalog';
 import { MenuReviews } from "./MenuReviews";
-import { EstimateNutrition, NutritionValues } from './NutritionValues';
+import { EstimateNutrition, MealPortionNutrition } from './NutritionValues';
 
 export function MenuDetail({ menu, saved, onToggle, onRecord, onClose, onExclude, onReviewChange }: {
   onExclude?: () => void; onReviewChange: () => void;
@@ -15,13 +15,13 @@ export function MenuDetail({ menu, saved, onToggle, onRecord, onClose, onExclude
     if (element && !element.open) element.showModal();
   }, []);
 
-  const [nutrition, setNutrition] = useState<NutritionCandidate | null>(null);
+  const [nutrition, setNutrition] = useState<MealNutrition | null>(null);
   const [estimate, setEstimate] = useState<NutritionEstimate | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     const request = new AbortController();
     Promise.all([
-      approvedNutrition(menu.id, request.signal).catch(() => null),
+      mealNutrition(menu.id, request.signal).catch(() => null),
       menu.id === 'ramen-2' || menu.id === 'chinese-7'
         ? estimatedNutrition(menu.id, request.signal).catch(() => null) : Promise.resolve(null),
     ]).then(([approved, calculated]) => {
@@ -48,18 +48,14 @@ export function MenuDetail({ menu, saved, onToggle, onRecord, onClose, onExclude
       <p className="price">{won(menu.price)}</p>
       <button className="chip diary-detail-action" type="button" onClick={onRecord}>오늘 먹었어요</button>
       <section className="notice">
-        {loading ? <p role="status">영양정보 확인 중</p> : nutrition ? <>
-          <h3>{menu.id === 'korean-7' && /모[짜차]렐[라러]|슈레드/.test(nutrition.foodName)
-            ? '모짜렐라 치즈 참고 영양정보'
-            : nutrition.exactMatch && !nutrition.referenceOnly ? '식약처 참고 영양정보' : '유사 식품 참고 영양정보'}</h3>
-          {(!nutrition.exactMatch || nutrition.referenceOnly) && <p className="muted">식약처 원본 식품명 · {nutrition.foodName}</p>}
-          <NutritionValues candidate={nutrition} />
-          <p className="muted">{nutrition.source} · 제1학생회관 배식 실측값이 아닙니다.</p>
-          {menu.id === 'korean-7' && <p className="muted">학교 사용 제품과 실제 토핑 중량은 미확인입니다.</p>}
-        </> : estimate ? <EstimateNutrition estimate={estimate} /> : <h3>영양정보 확인 불가</h3>}
+        {loading ? <p role="status">영양정보 확인 중</p> : nutrition ?
+          <MealPortionNutrition portion={nutrition.portion} original={nutrition.original} editable />
+          : <h3>영양정보를 불러오지 못했어요</h3>}
       </section>
-      {nutrition && estimate && menu.id === 'chinese-7' &&
-        <section className="notice"><EstimateNutrition estimate={estimate} /></section>}
+      {estimate && <details className="notice">
+        <summary>{menu.id === 'chinese-7' ? '마라 소스만 계산한 참고값' : '재료별 계산 근거'}</summary>
+        <EstimateNutrition estimate={estimate} />
+      </details>}
       <p className="muted detail-allergy">알레르기 정보 미확인</p>
       {onExclude && <button className="chip" type="button" onClick={onExclude}>다시 추천받지 않기</button>}
       <MenuReviews menuId={menu.id} onChange={onReviewChange} />

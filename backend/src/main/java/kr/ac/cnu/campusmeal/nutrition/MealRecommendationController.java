@@ -19,7 +19,10 @@ class MealRecommendationController {
 
     @PostMapping("/api/tools/campusmeal/recommendations")
     ResponseEntity<List<MealRecommendations.Group>> recommend(@RequestBody MealRecommendations.Criteria criteria) {
-        if (criteria.goal() == null || (criteria.maxBudget() != null && criteria.maxBudget() < 0)) {
+        if (criteria.goal() == null || (criteria.maxBudget() != null && criteria.maxBudget() < 0)
+                || (criteria.minBudget() != null && (criteria.minBudget() < 0
+                        || (criteria.maxBudget() != null && criteria.minBudget() > criteria.maxBudget())))
+                || (criteria.resultLimit() != null && (criteria.resultLimit() < 1 || criteria.resultLimit() > 5))) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(recommendations.recommend(criteria));

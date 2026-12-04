@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  analyzeDiary, deleteEntry, diaryKey, entryPrice, foodCostByDate, forDate, localDate, mealsOfDay,
-  nutritionBasis, weeklyDiary, readDiary, saveEntry, writeDiary,
+  analyzeDiary, customFoodId, deleteEntry, diaryKey, entryPrice, foodCostByDate, forDate, localDate, mealsOfDay,
+  nutritionBasis, portionAtIntake, weeklyDiary, readDiary, saveEntry, writeDiary,
 } from '../src/data/diary.ts';
 import { menus } from '../src/data/menus.ts';
 
@@ -11,6 +11,39 @@ const first = { id: 'a', date: '2026-11-28', meal: breakfast, menuId: 'ramen-1',
   quantity: 1, unitPrice: 2500, intake: null };
 const approved = { reviewStatus: 'APPROVED', servingSize: '100 g',
   energyKcal: 120, carbohydrateG: 22, proteinG: 6, fatG: null, sodiumMg: 0 };
+
+test('restores and edits directly entered foods without counting unverified nutrition', () => {
+  const saved = new Map();
+  const storage = { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) };
+  const custom = { ...first, id: 'custom', menuId: customFoodId, customName: '샌드위치',
+    unitPrice: 0, paidAmount: 4500, intake: { amount: 1, unit: 'serving' } };
+  writeDiary(storage, saveEntry([first], custom));
+  const records = readDiary(storage);
+  assert.deepEqual(records, [first, custom]);
+  assert.equal(foodCostByDate(records).get(first.date), 7000);
+  assert.equal(analyzeDiary(records, new Map()).counted, 0);
+  assert.equal(saveEntry(records, { ...custom, customName: '토스트' })[1].customName, '토스트');
+  assert.throws(() => saveEntry([], { ...custom, customName: ' ' }));
+});
+
+test('uses the shared serving reference for grams and portions and keeps partial dishes separate', () => {
+  const values = { energyKcal: 400, carbohydrateG: 60, proteinG: 20, fatG: null, sodiumMg: 800 };
+  const portion = { grams: 500, values, componentOnly: false };
+  const oneServing = { ...first, intake: { amount: 1, unit: 'portion' } };
+  const measured = { ...first, id: 'b', intake: { amount: 250, unit: 'g' } };
+  const records = new Map([[first.menuId, { portion, original: approved }]]);
+  assert.equal(portionAtIntake(portion, { amount: 0.5, unit: 'portion' }).energyKcal, 200);
+  const totals = analyzeDiary([oneServing, measured], records).totals;
+  assert.deepEqual(totals.map(item => item.value), [600, 90, 30, null, 1200]);
+  assert.equal(analyzeDiary([{ ...measured, intake: { amount: 250, unit: 'mL' } }], records).counted, 0);
+  const component = { ...portion, componentOnly: true };
+  assert.equal(portionAtIntake(component, measured.intake), null);
+  assert.equal(portionAtIntake(component, measured.intake, true).energyKcal, 200);
+  assert.equal(portionAtIntake(component, oneServing.intake).energyKcal, 400);
+  assert.equal(analyzeDiary([measured], new Map([[first.menuId, {
+    original: approved, portion: { ...portion, values: null },
+  }]])).counted, 0);
+});
 
 test('supports repeated menus by date and meal with edits and deletions', () => {
   let entries = saveEntry([], first);

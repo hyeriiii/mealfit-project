@@ -1,5 +1,6 @@
 ﻿import cloud from '../assets/mealfit-cloud.png';
 import { Icon } from '../components/Icon';
+import { LoungePreview } from './LoungePage';
 
 export function HomePage({ budget, goal }: { budget?: string; goal?: string }) {
   return <section className="home-page">
@@ -12,9 +13,9 @@ export function HomePage({ budget, goal }: { budget?: string; goal?: string }) {
         </div>
         <img src={cloud} alt="숟가락으로 밥을 먹는 분홍 구름" width={1535} height={1025} fetchPriority="high" />
       </div>
-      <a className="hero-cta" href="#recommendations">맞춤 메뉴 추천받기 <Icon name="arrow" /></a>
+      <a className="hero-cta" href="#home/recommendations">맞춤 메뉴 추천받기 <Icon name="arrow" /></a>
     </div>
-    <a className="home-card home-menu" href="#menus">
+    <a className="home-card home-menu" href="#home/menus">
       <span className="home-menu-icon"><Icon name="menus" /></span>
       <span><strong>학식 메뉴</strong><small>메뉴와 가격</small></span>
       <Icon name="arrow" />
@@ -26,8 +27,9 @@ export function HomePage({ budget, goal }: { budget?: string; goal?: string }) {
       </div>
       <div className="home-card home-conditions-card">
         <a href="#budget"><Icon name="budget" /><span>예산</span><span>{budget ?? '설정하기'}</span><Icon name="arrow" /></a>
-        <a href="#recommendations?edit=goal"><Icon name="goal" /><span>식단 목표</span><span>{goal ?? '설정하기'}</span><Icon name="arrow" /></a>
+        <a href="#home/recommendations?edit=goal"><Icon name="goal" /><span>식단 목표</span><span>{goal ?? '설정하기'}</span><Icon name="arrow" /></a>
       </div>
     </section>
+    <LoungePreview />
   </section>;
 }

@@ -30,6 +30,11 @@ class MealCommunityController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(community.profile(MealCommunity.identity(secret)));
     }
 
+    @GetMapping("/my-reviews")
+    ResponseEntity<Map<String, MealCommunity.Review>> myReviews(@RequestHeader(ID) String secret) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(community.reviews(MealCommunity.identity(secret)));
+    }
+
     record Hearts(Set<String> menuIds) {}
     @PutMapping("/hearts")
     MealCommunity.Profile hearts(@RequestHeader(ID) String secret, @RequestBody Hearts request) throws IOException {

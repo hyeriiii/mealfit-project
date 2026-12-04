@@ -50,6 +50,27 @@ export interface NutritionEstimate {
   sodiumMg: number | null;
 }
 
+export type PortionValues = Pick<NutritionCandidate, 'energyKcal' | 'carbohydrateG' | 'proteinG' | 'fatG' | 'sodiumMg'>;
+export interface MealPortion {
+  grams: number | null;
+  basis: 'OFFICIAL' | 'ESTIMATED' | 'INGREDIENT_ESTIMATE' | 'UNKNOWN';
+  scope: string | null;
+  source: string | null;
+  sourceUrl: string | null;
+  comparable: boolean;
+  componentOnly: boolean;
+  note: string | null;
+  values: PortionValues | null;
+}
+
+export interface MealNutrition { original: NutritionCandidate | null; portion: MealPortion }
+
+export async function mealNutrition(menuId: string, signal: AbortSignal): Promise<MealNutrition> {
+  const response = await fetch(base + '/menus/' + encodeURIComponent(menuId) + '/portion', { signal });
+  if (!response.ok) throw new Error('영양정보를 불러오지 못했어요.');
+  return response.json();
+}
+
 export async function estimatedNutrition(menuId: string, signal: AbortSignal): Promise<NutritionEstimate | null> {
   const response = await fetch('/api/tools/campusmeal/menus/' + encodeURIComponent(menuId) + '/estimate', { signal });
   return response.status === 200 ? response.json() : null;

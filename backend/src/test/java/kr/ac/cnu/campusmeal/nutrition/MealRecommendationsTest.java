@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,6 +63,29 @@ class MealRecommendationsTest {
         assertFirst(MealRecommendations.Goal.WEIGHT_MANAGEMENT, "ramen-1");
         assertFirst(MealRecommendations.Goal.HIGH_PROTEIN, "ramen-2");
         assertFirst(MealRecommendations.Goal.LOW_SODIUM, "ramen-2");
+        assertFirst(MealRecommendations.Goal.HEARTY, "ramen-3");
+    }
+
+    @Test
+    void limitsPersonalizedResultsToTheSelectedPriceRange() throws Exception {
+        save("ramen-1", "100g", 120, 5, 10, 7, 500, NutritionReviews.Status.APPROVED);
+        var groups = recommendations.recommend(new MealRecommendations.Criteria(3000, MealRecommendations.Goal.NONE,
+                Set.of("ramen-1"), Set.of(), false, null, false, 3000,
+                Set.of("ramen-3"), true, Map.of("ramen-2", 5), true, 3));
+        var entries = items(groups);
+        assertEquals(3, entries.size());
+        assertNull(groups.get(0).basis());
+        assertEquals("ramen-2", entries.get(0).menuId());
+        assertTrue(entries.stream().allMatch(entry -> entry.price() == 3000));
+        assertFalse(entries.stream().anyMatch(entry -> entry.menuId().equals("ramen-3")));
+        assertTrue(entries.get(0).reasons().stream().anyMatch(reason -> reason.contains("높은 별점")));
+    }
+
+    @Test
+    void strictAllergyFilteringExcludesMenusWithUnknownIngredients() {
+        var taste = new MealRecommendations.Taste(Set.of(), Set.of("우유"), Set.of(), Set.of(), Set.of());
+        assertTrue(recommendations.recommend(new MealRecommendations.Criteria(7000, MealRecommendations.Goal.NONE,
+                Set.of(), Set.of(), false, taste, false, null, Set.of(), false, Map.of(), true, 3)).isEmpty());
     }
 
     @Test
@@ -108,6 +132,9 @@ class MealRecommendationsTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].items.length()").value(5));
         mvc.perform(post("/api/tools/campusmeal/recommendations").contentType("application/json")
                 .content("{\"maxBudget\":-1,\"goal\":\"LOW_SODIUM\"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/tools/campusmeal/recommendations").contentType("application/json")
+                .content("{\"minBudget\":5000,\"maxBudget\":4000,\"goal\":\"NONE\"}"))
                 .andExpect(status().isBadRequest());
     }
 

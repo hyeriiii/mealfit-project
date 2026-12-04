@@ -23,7 +23,7 @@ export function BudgetPage({ budget, onSave, onClear }: {
 
   return <section className="page">
     <h1>예산 설정</h1>
-    <p className="muted">저장한 최대 예산을 맞춤 추천의 기본값으로 사용해요. 메뉴 목록의 가격 필터는 따로 설정할 수 있어요.</p>
+    <p className="muted">저장한 예산 범위를 맞춤 추천의 기본값으로 사용해요. 학식 메뉴의 맞춤 필터에서도 불러올 수 있어요.</p>
     <form className="budget-form" onSubmit={submit}>
       <div className="budget-fields">
         <label>최소 예산 (원)
